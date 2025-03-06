@@ -1,7 +1,5 @@
 package com.bbb.algorithms;
 
-import java.util.*;
-
 public abstract class FriendSearch {
     protected Graph graph;
 
