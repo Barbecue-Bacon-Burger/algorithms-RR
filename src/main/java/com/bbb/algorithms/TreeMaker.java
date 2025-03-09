@@ -1,11 +1,11 @@
 package com.bbb.algorithms;
 
-public class TreeMaker {
-    int value;
-    public TreeMaker left;
-    public TreeMaker right;
+class TreeMaker {
+    final int value;
+    private TreeMaker left;
+    private TreeMaker right;
 
-    public TreeMaker(int value) {
+    private TreeMaker(int value) {
         this.value = value;
     }
 
@@ -22,5 +22,13 @@ public class TreeMaker {
         root.right.right = new TreeMaker(77);
 
         return root;
+    }
+
+    public TreeMaker getLeft() {
+        return left;
+    }
+
+    public TreeMaker getRight() {
+        return right;
     }
 }
