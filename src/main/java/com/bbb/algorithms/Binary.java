@@ -1,9 +1,10 @@
 package com.bbb.algorithms;
 
 public class Binary {
+    private static final int START_RANGE = 0;
 
     public static Integer binarySearch(int[] numbers, int toSearch) {
-        int startRange = 0;
+        int startRange = START_RANGE;
         int endRange = numbers.length - 1;
         while (startRange < endRange) {
             int mid = (startRange + endRange) / 2;
