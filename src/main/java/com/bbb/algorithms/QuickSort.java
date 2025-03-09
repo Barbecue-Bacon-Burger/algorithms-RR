@@ -1,5 +1,8 @@
 package com.bbb.algorithms;
 
+import java.util.Random;
+
+
 public class QuickSort {
     public static void sort(int[] array, int left, int right) {
         if (left < right) {
@@ -14,7 +17,8 @@ public class QuickSort {
     private static int partition(int[] array, int left, int right) {
         // Choose a pivot element.
         // Selecting a random pivot increases the likelihood of encountering the best-case scenario.
-        int randomNum = left + (int) (Math.random() * (right - left + 1));
+        Random random = new Random();
+        int randomNum = left + random.nextInt(right - left + 1);
         // Swap the pivot element with the last element of the array.
         int temp = array[randomNum];
         array[randomNum] = array[right];
