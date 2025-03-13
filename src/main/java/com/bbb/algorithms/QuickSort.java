@@ -25,20 +25,20 @@ public class QuickSort {
         array[right] = temp;
         int pivot = array[right];
 
-        int i = left - 1;
+        int boundaryIndex = left - 1;
         for (int j = left; j < right; j++) {
             // If the current element is less than or equal to the pivot, swap the elements.
             if (array[j] <= pivot) {
-                i++;
-                temp = array[i];
-                array[i] = array[j];
+                boundaryIndex++;
+                temp = array[boundaryIndex];
+                array[boundaryIndex] = array[j];
                 array[j] = temp;
             }
         }
         // Place the pivot element in its correct position within the sorted partition.
-        temp = array[i + 1];
-        array[i + 1] = array[right];
+        temp = array[boundaryIndex + 1];
+        array[boundaryIndex + 1] = array[right];
         array[right] = temp;
-        return i + 1;
+        return boundaryIndex + 1;
     }
 }
