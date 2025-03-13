@@ -1,12 +1,12 @@
-package com.bbb.algorithms;
+package com.bbb.algorithms.graph.search;
 
+import com.bbb.algorithms.graph.Graph;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 public class DFSSearch extends FriendSearch {
-
     public DFSSearch(Graph graph) {
         super(graph);
     }

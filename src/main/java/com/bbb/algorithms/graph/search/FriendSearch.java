@@ -1,4 +1,6 @@
-package com.bbb.algorithms;
+package com.bbb.algorithms.graph.search;
+
+import com.bbb.algorithms.graph.Graph;
 
 public abstract class FriendSearch {
     protected Graph graph;
@@ -9,5 +11,3 @@ public abstract class FriendSearch {
 
     public abstract boolean areFriendsConnected(String start, String toFind);
 }
-
-
