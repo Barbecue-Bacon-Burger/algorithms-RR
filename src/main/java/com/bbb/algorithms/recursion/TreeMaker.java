@@ -1,7 +1,7 @@
-package com.bbb.algorithms;
+package com.bbb.algorithms.recursion;
 
-class TreeMaker {
-    final int value;
+public class TreeMaker {
+    private final int value;
     private TreeMaker left;
     private TreeMaker right;
 
@@ -17,11 +17,14 @@ class TreeMaker {
         root.left.left = new TreeMaker(44);
         root.left.right = new TreeMaker(55);
 
-
         root.right.left = new TreeMaker(66);
         root.right.right = new TreeMaker(77);
 
         return root;
+    }
+
+    public int getValue() {
+        return value;
     }
 
     public TreeMaker getLeft() {

@@ -1,10 +1,10 @@
-package com.bbb.algorithms;
+package com.bbb.algorithms.recursion;
 
 public class Recursion {
     public static void showAllValues(TreeMaker root) {
         if (root != null) {
             showAllValues(root.getLeft());
-            System.out.println(root.value);
+            System.out.println(root.getValue());
             showAllValues(root.getRight());
         }
     }
@@ -13,7 +13,7 @@ public class Recursion {
         if (root == null) {
             return 0;
         } else {
-            return root.value + sumAllTreeValues(root.getLeft()) + sumAllTreeValues(root.getRight());
+            return root.getValue() + sumAllTreeValues(root.getLeft()) + sumAllTreeValues(root.getRight());
         }
     }
 
