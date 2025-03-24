@@ -1,6 +1,6 @@
 package com.bbb.algorithms;
 
-class DynamicProgramming {
+public class DynamicProgramming {
     static public int getMaxSubstringLen(String mainString, String otherString) {
         int colsLen = mainString.length();
         int rowsLen = otherString.length();
@@ -11,10 +11,10 @@ class DynamicProgramming {
             for (int j = 0; j < rowsLen; j++) {
                 if (mainString.charAt(i) == otherString.charAt(j)) {
                     if (i == 0 || j == 0) {
-                        // Если на границе таблицы, устанавливаем 1
+                        // If on the table boundary, set 1
                         table[i][j] = 1;
                     } else {
-                        // иначе берем значение из предыдущей диагонали и увеличиваем на 1
+                        // Otherwise, take the value from the previous diagonal and increase it by 1
                         table[i][j] = table[i - 1][j - 1] + 1;
                     }
                     if (table[i][j] > maxLength) {
