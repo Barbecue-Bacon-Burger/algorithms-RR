@@ -2,6 +2,7 @@ package com.bbb.algorithms;
 
 public class Binary {
     public static Integer binarySearch(int[] numbers, int toSearch) {
+        if(numbers.length == 0) return null;
         int startRange = 0;
         int endRange = numbers.length - 1;
         while (startRange < endRange) {
