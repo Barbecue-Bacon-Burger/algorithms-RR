@@ -1,6 +1,7 @@
 package com.bbb.algorithms.graph.search;
 
 import com.bbb.algorithms.graph.Graph;
+import com.bbb.algorithms.graph.exception.BFSSearchException;
 
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -16,7 +17,10 @@ public class BFSSearch extends FriendSearch {
     @Override
     public boolean areFriendsConnected(String start, String toFind) {
         if (!graph.getTable().containsKey(start)) {
-            return false;
+            throw new BFSSearchException("Start point doesn't exist in the graph");
+        }
+        if (start.contains(toFind)) {
+            return true;
         }
         Queue<String> queue = new LinkedList<>();
         Set<String> visited = new HashSet<>();
