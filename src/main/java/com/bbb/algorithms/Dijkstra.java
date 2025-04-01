@@ -3,16 +3,18 @@ package com.bbb.algorithms;
 import java.util.Arrays;
 import java.util.List;
 import java.util.PriorityQueue;
-import java.util.Stack;
 
 public class Dijkstra {
-    public void runDijkstra(List<List<Edge>> graph, int sourceVertex) {
+    public Integer calculateShortestDistance(List<List<Edge>> graph, int sourceVertex, int targetVertex) {
         int vertexCount = graph.size();
+        if(vertexCount == 0) {
+            return 0;
+        };
         int[] distances = new int[vertexCount];
-        int[] previous = new int[vertexCount]; // array to store the previous vertex in the shortest path
+        // Initialize all distances to "infinity"
         Arrays.fill(distances, Integer.MAX_VALUE);
-        Arrays.fill(previous, -1); // -1 indicates no predecessor
         distances[sourceVertex] = 0;
+
         PriorityQueue<Node> priorityQueue = new PriorityQueue<>();
         priorityQueue.add(new Node(sourceVertex, 0));
 
@@ -20,8 +22,8 @@ public class Dijkstra {
             Node currentNode = priorityQueue.poll();
             int currentVertex = currentNode.getVertex();
 
-            // If the current distance is greater than the stored distance, skip this node
-            if (currentNode.distance > distances[currentVertex]) {
+            // Skip processing if the current distance is greater than the stored distance
+            if (currentNode.getDistance() > distances[currentVertex]) {
                 continue;
             }
 
@@ -29,43 +31,15 @@ public class Dijkstra {
             for (Edge edge : graph.get(currentVertex)) {
                 int adjacentVertex = edge.getTarget();
                 int weight = edge.getWeight();
-                // Relaxation step
+                // Relaxation step: update distance if a shorter path is found
                 if (distances[currentVertex] + weight < distances[adjacentVertex]) {
                     distances[adjacentVertex] = distances[currentVertex] + weight;
-                    previous[adjacentVertex] = currentVertex; // update predecessor for vertex v
                     priorityQueue.add(new Node(adjacentVertex, distances[adjacentVertex]));
                 }
             }
         }
-
-        // Output the shortest paths and the routes
-        System.out.println("Shortest paths from vertex " + sourceVertex + ":");
-        for (int i = 0; i < vertexCount; i++) {
-            if (distances[i] == Integer.MAX_VALUE) {
-                System.out.println("Vertex " + i + " is unreachable from vertex " + sourceVertex);
-            } else {
-                System.out.print("Path to vertex " + i + " (Distance: " + distances[i] + "): ");
-                printPath(i, previous);
-                System.out.println();
-            }
-        }
-    }
-
-    // Helper method to print the path from the source to the given vertex using the previous array
-    private void printPath(int vertex, int[] previous) {
-        Stack<Integer> stack = new Stack<>();
-        // Reconstruct the path backwards using the predecessor array
-        while (vertex != -1) {
-            stack.push(vertex);
-            vertex = previous[vertex];
-        }
-        // Print the path in order from source to destination
-        while (!stack.isEmpty()) {
-            System.out.print(stack.pop());
-            if (!stack.isEmpty()) {
-                System.out.print(" -> ");
-            }
-        }
+        // Return null if the target vertex is unreachable, otherwise return the shortest distance
+        return distances[targetVertex] == Integer.MAX_VALUE ? null : distances[targetVertex];
     }
 
     private static class Node implements Comparable<Node> {
