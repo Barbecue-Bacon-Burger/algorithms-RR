@@ -1,14 +1,6 @@
 package com.bbb.algorithms.recursion;
 
 public class Recursion {
-    public static void showAllValues(TreeMaker root) {
-        if (root != null) {
-            showAllValues(root.getLeft());
-            System.out.println(root.getValue());
-            showAllValues(root.getRight());
-        }
-    }
-
     public static int sumAllTreeValues(TreeMaker root) {
         if (root == null) {
             return 0;
