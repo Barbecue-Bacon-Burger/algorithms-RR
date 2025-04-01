@@ -28,14 +28,14 @@ public class BinaryTest {
     }
 
     @Test
-    void testImmediateHitTest() {
+    void immediateHitTest() {
         Integer result = algorithm.binarySearch(new int[]{2, 4, 6}, 4);
 
         assertEquals(4, result);
     }
 
     @Test
-    void testEmptyArrayTest() {
+    void emptyArrayTest() {
         Integer result = algorithm.binarySearch(new int[]{}, 1);
 
         assertNull(result);
