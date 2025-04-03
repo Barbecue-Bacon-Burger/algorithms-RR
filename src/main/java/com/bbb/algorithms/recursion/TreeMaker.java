@@ -9,7 +9,7 @@ public class TreeMaker {
         this.value = value;
     }
 
-    public static TreeMaker nakeTree() {
+    public static TreeMaker makeTree() {
         TreeMaker root = new TreeMaker(1);
         root.left = new TreeMaker(22);
         root.right = new TreeMaker(33);
