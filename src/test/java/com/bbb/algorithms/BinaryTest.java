@@ -20,7 +20,7 @@ public class BinaryTest {
     }
 
     @ParameterizedTest
-    @MethodSource("correctAlgorithmTestData")
+    @MethodSource("provideCorrectAlgorithmTestData")
     void isCorrectAlgorithmTest(int[] inputArray, int numberToFind, Integer expected) {
         Integer result = algorithm.binarySearch(inputArray, numberToFind);
 
@@ -41,7 +41,7 @@ public class BinaryTest {
         assertNull(result);
     }
 
-    private static Stream<Arguments> correctAlgorithmTestData() {
+    private static Stream<Arguments> provideCorrectAlgorithmTestData() {
         return Stream.of(
                 Arguments.of(new int[]{1, 2, 3, 4, 5}, 3, 3),
                 Arguments.of(new int[]{1, 2, 7, 8, 9}, 6, null),
