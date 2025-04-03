@@ -7,9 +7,9 @@ import java.util.PriorityQueue;
 public class Dijkstra {
     public Integer calculateShortestDistance(List<List<Edge>> graph, int sourceVertex, int targetVertex) {
         int vertexCount = graph.size();
-        if(vertexCount == 0) {
+        if (vertexCount == 0) {
             return 0;
-        };
+        }
         int[] distances = new int[vertexCount];
         // Initialize all distances to "infinity"
         Arrays.fill(distances, Integer.MAX_VALUE);

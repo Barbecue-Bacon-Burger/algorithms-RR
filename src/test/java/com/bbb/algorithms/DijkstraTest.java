@@ -17,15 +17,19 @@ class DijkstraTest {
 
     @Test
     void noVertexTest() {
-        List<List<Dijkstra.Edge>> graph = List.of(); // empty graph
+        List<List<Dijkstra.Edge>> graph = List.of();
+
         Integer result = dijkstra.calculateShortestDistance(graph, 0, 0);
+
         assertEquals(0, result);
     }
 
     @Test
     void singleVertexTest() {
         List<List<Dijkstra.Edge>> graph = List.of(List.of());
+
         Integer result = dijkstra.calculateShortestDistance(graph, 0, 0);
+
         assertEquals(0, result);
     }
 
@@ -35,7 +39,9 @@ class DijkstraTest {
                 List.of(new Dijkstra.Edge(1, 5)),
                 List.of()
         );
+
         Integer result = dijkstra.calculateShortestDistance(graph, 0, 1);
+
         assertEquals(5, result);
     }
 
@@ -45,7 +51,9 @@ class DijkstraTest {
                 List.of(),
                 List.of()
         );
+
         Integer result = dijkstra.calculateShortestDistance(graph, 0, 1);
+
         assertNull(result);
     }
 
@@ -58,7 +66,9 @@ class DijkstraTest {
                 List.of(new Dijkstra.Edge(3, 1)),
                 List.of()
         );
+
         Integer result = dijkstra.calculateShortestDistance(graph, 0, 3);
+
         // Expected shortest path: 0->1->2->3 (1 + 1 + 1 = 3)
         assertEquals(3, result);
     }
@@ -71,7 +81,9 @@ class DijkstraTest {
                 List.of(new Dijkstra.Edge(2, 1)),
                 List.of(new Dijkstra.Edge(0, 1))
         );
+
         Integer result = dijkstra.calculateShortestDistance(graph, 0, 2);
+
         // Expected distance: 0->1->2 = 2
         assertEquals(2, result);
     }
