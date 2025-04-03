@@ -1,19 +1,20 @@
-package com.bbb.algorithms;
+package com.bbb.algorithms.sorting.impl;
 
-public class SelectionSort {
-    public static int[] sort(int[] numbers) {
+import com.bbb.algorithms.sorting.Sorting;
+
+public class SelectionSort implements Sorting {
+    public void intSort(int[] numbers) {
         for (int position = 0; position < numbers.length; position++) {
             int smallestIndex = findSmallest(numbers, position);
 
-            // Меняем местами элемент на позиции 'position' и 'smallestIndex'
+            // Swap the element at positions 'position' and 'smallestIndex'
             int temp = numbers[smallestIndex];
             numbers[smallestIndex] = numbers[position];
             numbers[position] = temp;
         }
-        return numbers;
     }
 
-    public static int findSmallest(int[] numbers, int startIndex) {
+    private int findSmallest(int[] numbers, int startIndex) {
         int smallest = numbers[startIndex];
         int smallestIndex = startIndex;
 

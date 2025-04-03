@@ -1,10 +1,14 @@
-package com.bbb.algorithms;
+package com.bbb.algorithms.sorting.impl;
 
+import com.bbb.algorithms.sorting.Sorting;
 import java.util.Random;
 
+public class QuickSort implements Sorting {
+    public void intSort(int[] numbers) {
+        sort(numbers, 0, numbers.length - 1);
+    }
 
-public class QuickSort {
-    public static void sort(int[] array, int left, int right) {
+    private void sort(int[] array, int left, int right) {
         if (left < right) {
             // Partitions the array around the pivot element, splitting it into elements less than and greater than the pivot.
             int pivotIndex = partition(array, left, right);
@@ -14,7 +18,7 @@ public class QuickSort {
         }
     }
 
-    private static int partition(int[] array, int left, int right) {
+    private int partition(int[] array, int left, int right) {
         // Choose a pivot element.
         // Selecting a random pivot increases the likelihood of encountering the best-case scenario.
         Random random = new Random();
