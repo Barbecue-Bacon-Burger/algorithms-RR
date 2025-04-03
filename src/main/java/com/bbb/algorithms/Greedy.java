@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.Set;
 
 public class Greedy {
-    private final int countOfStates;
-    private final Set<String> uniqueElements = new HashSet<>();
+    private final long countOfStates;
+    private final Set<String> coveredStates = new HashSet<>();
     private final Map<String, List<String>> radioStations;
 
     public Greedy(Map<String, List<String>> table) {
@@ -16,22 +16,16 @@ public class Greedy {
         this.countOfStates = setCountOfStates();
     }
 
-    private int setCountOfStates() {
-        for (List<String> list : radioStations.values()) {
-            uniqueElements.addAll(list);
-        }
-        int uniqueElementCount = uniqueElements.size();
-        uniqueElements.clear();
-        return uniqueElementCount;
-    }
-
     public List<String> setCover() {
-        List<String> stationsList = new ArrayList<>(this.radioStations.keySet());
+        List<String> stationsList = new ArrayList<>(radioStations.keySet());
         List<String> suitableStations = new ArrayList<>();
 
-        while (this.uniqueElements.size() < this.countOfStates) {
+        while (coveredStates.size() < countOfStates) {
             String currentStation = getMostStates(stationsList);
-            uniqueElements.addAll(this.radioStations.get(currentStation));
+            if (currentStation == null) {
+                break;
+            }
+            coveredStates.addAll(radioStations.get(currentStation));
             suitableStations.add(currentStation);
             stationsList.remove(currentStation);
         }
@@ -39,16 +33,16 @@ public class Greedy {
     }
 
     private String getMostStates(List<String> stations) {
-        String mostUncoveredStatesKey = "";
+        String mostUncoveredStatesKey = null;
         int mostUncoveredStatesCount = 0;
 
         int currentUncoveredCount;
 
         for (String station : stations) {
-            List<String> states = this.radioStations.get(station);
+            List<String> states = radioStations.get(station);
             currentUncoveredCount = 0;
             for (String state : states) {
-                if (!this.uniqueElements.contains(state)) {
+                if (!coveredStates.contains(state)) {
                     currentUncoveredCount++;
                 }
             }
@@ -58,5 +52,12 @@ public class Greedy {
             }
         }
         return mostUncoveredStatesKey;
+    }
+
+    private long setCountOfStates() {
+        return radioStations.values().stream()
+                .flatMap(List::stream)
+                .distinct()
+                .count();
     }
 }
