@@ -6,6 +6,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import com.bbb.algorithms.graph.exception.BFSSearchException;
 
+import java.util.List;
+import java.util.Map;
+
 class BFSSearchTest extends AbstractSearchTest {
     @Override
     protected FriendSearch getSearch(Graph graph) {
@@ -14,7 +17,7 @@ class BFSSearchTest extends AbstractSearchTest {
 
     @ParameterizedTest
     @MethodSource("com.bbb.algorithms.graph.search.AbstractSearchTest#provideGraphTestCases")
-    void bfsSearchTest(java.util.Map<String, java.util.List<String>> table, String start, String toFind, boolean expected) {
+    void bfsSearchTest(Map<String, List<String>> table, String start, String toFind, boolean expected) {
         assertSearch(table, start, toFind, expected);
     }
 
