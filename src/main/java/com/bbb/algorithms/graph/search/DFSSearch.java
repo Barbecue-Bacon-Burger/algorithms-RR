@@ -1,7 +1,7 @@
 package com.bbb.algorithms.graph.search;
 
 import com.bbb.algorithms.graph.Graph;
-import com.bbb.algorithms.graph.exception.BFSSearchException;
+import com.bbb.algorithms.graph.exception.DFSSearchException;
 
 import java.util.HashSet;
 import java.util.List;
@@ -19,7 +19,7 @@ public class DFSSearch extends FriendSearch {
 
     private boolean areFriendsConnected(String start, String toFind, Set<String> visited) {
         if (!graph.getTable().containsKey(start)) {
-            throw new BFSSearchException("Start point doesn't exist in the graph");
+            throw new DFSSearchException("Start point doesn't exist in the graph");
         }
         if (start.contains(toFind)) {
             return true;

@@ -1,7 +1,7 @@
 package com.bbb.algorithms.graph.search;
 
 import com.bbb.algorithms.graph.Graph;
-import com.bbb.algorithms.graph.exception.BFSSearchException;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.provider.Arguments;
 
@@ -26,7 +26,7 @@ public abstract class AbstractSearchTest {
         Assertions.assertEquals(expected, result);
     }
 
-    protected void assertError() {
+    protected void assertError(Class<? extends Throwable> exceptionClass) {
         Graph graph = new Graph();
         Map<String, List<String>> importNames = new HashMap<String, List<String>>() {{
             put("Alice", Arrays.asList("Bob"));
@@ -38,9 +38,7 @@ public abstract class AbstractSearchTest {
         }
         FriendSearch search = getSearch(graph);
 
-        Assertions.assertThrows(BFSSearchException.class, () -> {
-            search.areFriendsConnected("Rex", "Flex");
-        });
+        Assertions.assertThrows(exceptionClass, () -> search.areFriendsConnected("Rex", "Flex"));
     }
 
     protected static Stream<Arguments> provideGraphTestCases() {
