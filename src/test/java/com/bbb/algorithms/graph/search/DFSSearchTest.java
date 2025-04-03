@@ -16,7 +16,7 @@ class DFSSearchTest extends AbstractSearchTest {
     }
 
     @ParameterizedTest
-    @MethodSource("com.bbb.algorithms.graph.search.AbstractSearchTest#provideGraphTestCases")
+    @MethodSource("provideGraphTestCases")
     void dfsSearchTest(Map<String, List<String>> table, String start, String toFind, boolean expected) {
         assertSearch(table, start, toFind, expected);
     }
