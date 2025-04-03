@@ -13,10 +13,10 @@ public class Greedy {
 
     public Greedy(Map<String, List<String>> table) {
         this.radioStations = table;
-        this.countOfStates = setCountOfStates();
+        this.countOfStates = getCountOfStates();
     }
 
-    public List<String> setCover() {
+    public List<String> findStationsForFullCoverage() {
         List<String> stationsList = new ArrayList<>(radioStations.keySet());
         List<String> suitableStations = new ArrayList<>();
 
@@ -54,7 +54,7 @@ public class Greedy {
         return mostUncoveredStatesKey;
     }
 
-    private long setCountOfStates() {
+    private long getCountOfStates() {
         return radioStations.values().stream()
                 .flatMap(List::stream)
                 .distinct()
