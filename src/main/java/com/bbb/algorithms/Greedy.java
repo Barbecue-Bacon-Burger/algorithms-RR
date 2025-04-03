@@ -34,7 +34,7 @@ public class Greedy {
 
     private String getMostStates(List<String> stations) {
         String mostUncoveredStatesKey = null;
-        int mostUncoveredStatesCount = 0;
+        int mostUncoveredStatesCount;
 
         int currentUncoveredCount;
 
