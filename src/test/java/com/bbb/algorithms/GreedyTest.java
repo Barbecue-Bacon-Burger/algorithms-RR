@@ -2,6 +2,7 @@ package com.bbb.algorithms;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -50,14 +51,8 @@ public class GreedyTest {
         Greedy greedy = new Greedy(stations);
 
         List<String> selectedStations = greedy.findStationsForFullCoverage();
-        Set<String> coveredStates = new HashSet<>();
-        for (String station : selectedStations) {
-            coveredStates.addAll(stations.get(station));
-        }
-        Set<String> allStates = new HashSet<>();
-        for (List<String> states : stations.values()) {
-            allStates.addAll(states);
-        }
+        Set<String> coveredStates = coverageOfStations(selectedStations, stations);
+        Set<String> allStates = unionOfAllStates(stations);
 
         assertEquals(allStates, coveredStates);
     }
@@ -70,15 +65,25 @@ public class GreedyTest {
         Greedy greedy = new Greedy(stations);
 
         List<String> selectedStations = greedy.findStationsForFullCoverage();
-        Set<String> coveredStates = new HashSet<>();
-        for (String station : selectedStations) {
-            coveredStates.addAll(stations.get(station));
+        Set<String> coveredStates = coverageOfStations(selectedStations, stations);
+        Set<String> allStates = unionOfAllStates(stations);
+
+        assertEquals(allStates, coveredStates);
+    }
+
+    private Set<String> coverageOfStations(List<String> stationsList, Map<String, List<String>> stations) {
+        Set<String> coverage = new HashSet<>();
+        for (String station : stationsList) {
+            coverage.addAll(stations.get(station));
         }
+        return coverage;
+    }
+
+    private Set<String> unionOfAllStates(Map<String, List<String>> stations) {
         Set<String> allStates = new HashSet<>();
         for (List<String> states : stations.values()) {
             allStates.addAll(states);
         }
-
-        assertEquals(allStates, coveredStates);
+        return allStates;
     }
 }
