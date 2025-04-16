@@ -1,77 +1,36 @@
 package com.bbb.algorithms.leetcode;
 
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Queue;
-import java.util.LinkedList;
 
 class TwoSumSolver {
-    private final Map<Integer, Queue<Integer>> arrayIndexMap = new HashMap<>();
-    private final Integer[] resultNums = {null, null};
-    private final int[] outputArr = new int[2];
+    static private int[][] numWithIndices;
+    static private int left;
+    static private int right;
+    static private int sum;
 
     public int[] twoSum(int[] nums, int target) {
-        fillArrayIndexMap(nums);
-
-        int[] processArr = nums.clone();
-        Arrays.sort(processArr);
-        int boundaryIndex = findBoundaryIndex(processArr, target);
-
-        processArr = Arrays.copyOf(processArr, boundaryIndex);
-
-        for (int i = processArr.length - 1; i > 0; i--) {
-            int currentHighNumber = processArr[i];
-            if (resultNums[0] != null) {
-                break;
-            }
-            for (int d = 0; d < i; d++) {
-                int currentLowNumber = processArr[d];
-                if ((currentHighNumber + currentLowNumber) == target) {
-                    resultNums[0] = currentLowNumber;
-                    resultNums[1] = currentHighNumber;
-                    break;
-                }
-                if ((currentHighNumber + currentLowNumber) > target) {
-                    break;
-                }
-            }
-        }
-        outputArr[0] = pollFromQueue(resultNums[0]);
-        outputArr[1] = pollFromQueue(resultNums[1]);
-        return outputArr;
-    }
-
-    private void fillArrayIndexMap(int[] nums) {
+        numWithIndices = new int[nums.length][2];
         for (int i = 0; i < nums.length; i++) {
-            addToQueue(nums[i], i);
+            numWithIndices[i][0] = nums[i];
+            numWithIndices[i][1] = i;
         }
-    }
 
-    private int findBoundaryIndex(int[] numbers, int border) {
-        for (int i = 0; i < numbers.length; i++) {
-            if (numbers[i] >= border) {
-                return i;
+        Arrays.sort(numWithIndices, (a, b) -> Integer.compare(a[0], b[0]));
+
+        left = 0;
+        right = nums.length - 1;
+
+        while (left < right) {
+            sum = numWithIndices[left][0] + numWithIndices[right][0];
+            if (sum == target) {
+                return new int[]{numWithIndices[left][1], numWithIndices[right][1]};
+            }
+            if (sum < target) {
+                left++;
+            } else {
+                right--;
             }
         }
-        return numbers.length;
-    }
-
-    private void addToQueue(Integer key, Integer value) {
-        Queue<Integer> queue = arrayIndexMap.get(key);
-        if (queue == null) {
-            queue = new LinkedList<>();
-            arrayIndexMap.put(key, queue);
-        }
-        queue.offer(value);
-    }
-
-    private Integer pollFromQueue(Integer key) {
-        Queue<Integer> queue = arrayIndexMap.get(key);
-        if (queue == null) {
-            return null;
-        } else {
-            return queue.poll();
-        }
+        return new int[]{};
     }
 }
