@@ -22,9 +22,6 @@ public class Greedy {
 
         while (coveredStates.size() < countOfStates) {
             String currentStation = getMostStates(stationsList);
-            if (currentStation == null) {
-                break;
-            }
             coveredStates.addAll(radioStations.get(currentStation));
             suitableStations.add(currentStation);
             stationsList.remove(currentStation);
@@ -34,7 +31,7 @@ public class Greedy {
 
     private String getMostStates(List<String> stations) {
         String mostUncoveredStatesKey = null;
-        int mostUncoveredStatesCount;
+        int mostUncoveredStatesCount = 0;
 
         int currentUncoveredCount;
 
