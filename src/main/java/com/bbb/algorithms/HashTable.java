@@ -90,4 +90,16 @@ public class HashTable {
         }
         return -1;
     }
+
+    public boolean containsKey(String key) {
+        int hashIndex = hash(key);
+        Node current = table[hashIndex];
+        while (current != null) {
+            if (current.key.equals(key)) {
+                return true;
+            }
+            current = current.next;
+        }
+        return false;
+    }
 }
